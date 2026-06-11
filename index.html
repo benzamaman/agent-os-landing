@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- SEO -->
+<title>Benza Maman — Agent OS | Custom AI Systems for Your Business</title>
+<meta name="description" content="I build custom AI Operating Systems for founders and teams. The same agentic systems taught to 500,000+ students, installed directly into your business." />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Benza Maman — Agent OS | Custom AI Systems for Your Business" />
+<meta property="og:description" content="Custom AI agents that run the busywork, so you can run the business. Built by the team behind 500,000+ AI learners across 130+ countries." />
+<meta property="og:image" content="assets/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --clay: #D97757;
+    --clay-deep: #C0613F;
+    --clay-soft: #F3D9CC;
+    --ink: #1A1714;
+    --ink-soft: #4B423B;
+    --muted: #6B625B;
+    --bg: #FBF8F5;
+    --bg-alt: #F4EEE8;
+    --dark: #17120F;
+    --dark-2: #221A15;
+    --line: #E7DED5;
+    --white: #FFFFFF;
+    --radius: 18px;
+    --radius-lg: 28px;
+    --shadow: 0 18px 50px -24px rgba(26, 23, 20, 0.35);
+    --shadow-soft: 0 8px 30px -18px rgba(26, 23, 20, 0.25);
+    --maxw: 1120px;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  h1, h2, h3 { line-height: 1.08; letter-spacing: -0.02em; font-weight: 800; }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); }
+  h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); }
+  h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 700; }
+  p { color: var(--ink-soft); }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--clay-deep);
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--clay); border-radius: 2px; }
+  .eyebrow.light { color: var(--clay-soft); }
+  .eyebrow.center { justify-content: center; }
+  .eyebrow.center::before { display: none; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 1rem; line-height: 1;
+    padding: 17px 28px; border-radius: 999px;
+    cursor: pointer; border: 0;
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease);
+    will-change: transform;
+  }
+  .btn-primary { background: var(--clay); color: #fff; box-shadow: 0 12px 28px -12px rgba(217, 119, 87, 0.7); }
+  .btn-primary:hover { background: var(--clay-deep); transform: translateY(-2px); box-shadow: 0 18px 34px -12px rgba(217, 119, 87, 0.7); }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .btn-light { background: #fff; color: var(--ink); }
+  .btn-light:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .btn .arrow { transition: transform .25s var(--ease); }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; border-radius: 6px; }
+
+  /* Header */
+  header.nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: saturate(160%) blur(12px);
+    background: rgba(251, 248, 245, 0.82);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s ease, box-shadow .3s ease;
+  }
+  header.nav.scrolled { border-color: var(--line); box-shadow: 0 6px 20px -16px rgba(0,0,0,.3); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; font-size: 1.08rem; }
+  .brand .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--clay); box-shadow: 0 0 0 4px rgba(217,119,87,.18); }
+  .nav-links { display: flex; align-items: center; gap: 30px; }
+  .nav-links a.lnk { font-weight: 600; font-size: 0.95rem; color: var(--ink-soft); transition: color .2s; }
+  .nav-links a.lnk:hover { color: var(--ink); }
+  .nav-cta { padding: 11px 20px; font-size: 0.92rem; }
+  @media (max-width: 760px) { .nav-links a.lnk { display: none; } }
+
+  /* Hero */
+  .hero { position: relative; padding: clamp(56px, 9vw, 104px) 0 clamp(40px, 6vw, 72px); }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      radial-gradient(60% 50% at 78% 8%, rgba(217,119,87,0.14), transparent 60%),
+      radial-gradient(50% 40% at 6% 30%, rgba(217,119,87,0.08), transparent 70%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+  @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+  .intro-row { display: flex; align-items: center; gap: 13px; margin-bottom: 22px; }
+  .intro-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--clay-soft), var(--shadow-soft); }
+  .intro-meta b { display: block; font-weight: 800; font-size: 1rem; letter-spacing: -0.01em; color: var(--ink); }
+  .intro-meta span { font-size: 0.85rem; color: var(--muted); }
+
+  .hero h1 { margin: 18px 0 0; }
+  .hero h1 .hl { color: var(--clay-deep); }
+  .hero .sub { font-size: clamp(1.05rem, 1.6vw, 1.22rem); max-width: 34ch; margin-top: 20px; color: var(--ink-soft); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .hero-trust { margin-top: 30px; font-size: 0.86rem; color: var(--muted); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .stars { color: var(--clay); letter-spacing: 2px; }
+
+  /* Hero card / proof panel */
+  /* Hero photo card (cinematic portrait) */
+  .hero-photo-card { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 2 / 3; background: var(--bg-alt); }
+  .hero-photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
+  .hero-photo-badge {
+    position: absolute; left: 16px; right: 16px; bottom: 16px;
+    display: flex; align-items: center; gap: 14px;
+    padding: 15px 18px; border-radius: 18px;
+    background: rgba(23, 18, 15, 0.5); backdrop-filter: saturate(160%) blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.15); color: #fff;
+  }
+  .hero-photo-badge .n { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .hero-photo-badge .n small { font-size: 1rem; color: var(--clay); }
+  .hero-photo-badge .t { font-size: 0.8rem; color: #E7DED5; line-height: 1.35; }
+
+  .hero-card {
+    background: var(--dark); color: #fff; border-radius: var(--radius-lg);
+    padding: 30px; box-shadow: var(--shadow);
+    position: relative; overflow: hidden;
+  }
+  .hero-card::after {
+    content: ""; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(217,119,87,0.5), transparent 65%); filter: blur(6px);
+  }
+  .hero-card .label { font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--clay-soft); font-weight: 700; }
+  .hero-card .big { font-size: clamp(2.4rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; margin-top: 6px; line-height: 1; }
+  .hero-card .big small { font-size: 1.4rem; color: var(--clay); }
+  .hero-card .cap { color: #C9BEB4; font-size: 0.95rem; margin-top: 4px; }
+  .hero-stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 22px; }
+  .hero-stats-row .n { font-size: 1.5rem; font-weight: 800; }
+  .hero-stats-row .t { font-size: 0.8rem; color: #B8ADA3; }
+
+  /* Logo strip */
+  .logos { padding: 22px 0 8px; }
+  .logos .cap-tiny { text-align: center; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 18px; }
+  .logo-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 18px; }
+  .logo-chip {
+    font-weight: 700; font-size: 0.98rem; color: var(--ink-soft);
+    padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff;
+    letter-spacing: -0.01em;
+  }
+  .logo-chip span { color: var(--clay-deep); }
+
+  /* Moving logo conveyor (marquee) */
+  .logo-marquee { margin-top: 44px; }
+  .marquee {
+    position: relative; overflow: hidden; padding: 8px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  }
+  .marquee-track { display: flex; align-items: center; width: max-content; animation: marquee-scroll 40s linear infinite; }
+  .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+  .m-logo {
+    display: inline-flex; align-items: center; gap: 9px; white-space: nowrap;
+    font-weight: 800; font-size: 1.18rem; letter-spacing: -0.02em; color: var(--ink);
+    padding: 8px 34px; opacity: 0.55; transition: opacity .25s var(--ease);
+    border-left: 1px solid var(--line);
+  }
+  .m-logo:first-child { border-left: 0; }
+  .m-logo:hover { opacity: 1; }
+  .m-logo .mk { width: 8px; height: 8px; border-radius: 50%; background: var(--clay); flex-shrink: 0; }
+  .m-logo .accent { color: var(--clay-deep); }
+  .m-logo img { height: 23px; width: auto; display: block; }
+  .m-logo img[src*="samsung"] { height: 52px; } /* wordmark needs more height to match symbol logos */
+  .m-logo img[src*="nike"] { height: 28px; }
+  .m-logo.is-img { padding-top: 14px; padding-bottom: 14px; }
+  @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; }
+    .marquee { -webkit-mask-image: none; mask-image: none; }
+  }
+
+  /* Generic section */
+  section.block { padding: clamp(56px, 8vw, 96px) 0; }
+  .section-head { max-width: 640px; }
+  .section-head.center { margin: 0 auto; text-align: center; }
+  .section-head h2 { margin-top: 14px; }
+  .section-head p { margin-top: 14px; font-size: 1.05rem; }
+
+  /* Positioning strip */
+  .position { background: var(--dark); color: #fff; }
+  .position .wrap { padding-top: clamp(48px,7vw,80px); padding-bottom: clamp(48px,7vw,80px); }
+  .position p.statement { font-size: clamp(1.5rem, 3.4vw, 2.3rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; color: #fff; max-width: 18ch; }
+  .position p.statement b { color: var(--clay); font-weight: 700; }
+  .position .sub { color: #C9BEB4; margin-top: 18px; max-width: 50ch; font-size: 1.05rem; }
+
+  /* Offer */
+  .offer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 44px; }
+  @media (max-width: 860px) { .offer-grid { grid-template-columns: 1fr; } }
+  .offer-main {
+    grid-row: span 2; background: var(--ink); color: #fff; border-radius: var(--radius-lg);
+    padding: clamp(28px, 4vw, 42px); display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: var(--shadow); position: relative; overflow: hidden;
+  }
+  .offer-main::before {
+    content: ""; position: absolute; left: -60px; bottom: -60px; width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(217,119,87,0.4), transparent 65%);
+  }
+  .offer-main .tag { font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--clay-soft); font-weight: 700; }
+  .offer-main h3 { font-size: clamp(1.7rem, 3vw, 2.2rem); color: #fff; margin-top: 12px; }
+  .offer-main p { color: #CDC2B8; margin-top: 14px; }
+  .offer-list { list-style: none; margin-top: 24px; display: grid; gap: 12px; position: relative; }
+  .offer-list li { display: flex; gap: 12px; align-items: flex-start; color: #EDE6DF; font-size: 0.98rem; }
+  .offer-list li svg { flex-shrink: 0; margin-top: 3px; }
+  .offer-main .btn { margin-top: 30px; align-self: flex-start; }
+
+  .offer-side {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; box-shadow: var(--shadow-soft);
+  }
+  .offer-side .num { font-size: 1.6rem; font-weight: 800; color: var(--clay-deep); }
+  .offer-side h3 { margin: 8px 0; }
+  .offer-side p { font-size: 0.96rem; }
+
+  /* Capabilities grid */
+  .caps { background: var(--dark); color: #fff; }
+  .caps .section-head h2 { color: #fff; }
+  .caps .section-head p { color: #C9BEB4; }
+  .caps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; }
+  @media (max-width: 920px) { .caps-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .caps-grid { grid-template-columns: 1fr; } }
+  .cap-card {
+    background: var(--dark-2); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius);
+    padding: 24px 22px; transition: transform .25s var(--ease), border-color .25s var(--ease);
+  }
+  .cap-card:hover { transform: translateY(-3px); border-color: rgba(217,119,87,0.5); }
+  .cap-ico { width: 44px; height: 44px; border-radius: 12px; background: rgba(217,119,87,0.15); display: grid; place-items: center; margin-bottom: 16px; }
+  .cap-card h3 { font-size: 1.05rem; color: #fff; }
+  .cap-card p { font-size: 0.9rem; color: #B8ADA3; margin-top: 7px; line-height: 1.5; }
+  .caps-more {
+    margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; text-align: center;
+    background: linear-gradient(120deg, rgba(217,119,87,0.16), rgba(217,119,87,0.06)); border: 1px solid rgba(217,119,87,0.3);
+    border-radius: var(--radius); padding: 22px 26px;
+  }
+  .caps-more b { font-size: 1.15rem; color: #fff; font-weight: 800; letter-spacing: -0.02em; }
+  .caps-more b span { color: var(--clay); }
+  .caps-more p { font-size: 0.92rem; color: #C9BEB4; margin: 0; }
+
+  /* Stats band */
+  .stats { background: var(--bg-alt); }
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 40px; }
+  @media (max-width: 860px) { .stat-grid { grid-template-columns: 1fr 1fr; } }
+  .stat {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px; text-align: left;
+  }
+  .stat .n { font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+  .stat .n small { color: var(--clay); font-size: 1.3rem; }
+  .stat .t { font-size: 0.9rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+
+  /* Proof: udemy screenshot + testimonials */
+  .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+  .proof-col { display: flex; flex-direction: column; gap: 24px; }
+  .press-card { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-soft); padding: 28px 26px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+  .press-card .eyebrow { color: var(--clay-deep); }
+  .press-list { display: flex; flex-wrap: wrap; gap: 10px; }
+  .press-list span { font-weight: 600; font-size: 0.9rem; color: var(--ink-soft); padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
+  @media (max-width: 860px) { .proof-grid { grid-template-columns: 1fr; } }
+
+  .shot-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-soft); }
+  .shot-img { width: 100%; display: block; border-bottom: 1px solid var(--line); }
+  .shot-frame {
+    aspect-ratio: 16 / 10; background:
+      repeating-linear-gradient(45deg, #F4EEE8, #F4EEE8 14px, #EFE7DE 14px, #EFE7DE 28px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; color: var(--muted);
+    position: relative;
+  }
+  .shot-frame .ico { width: 46px; height: 46px; border-radius: 12px; background: var(--clay-soft); display: grid; place-items: center; color: var(--clay-deep); }
+  .shot-frame .hint { font-size: 0.82rem; max-width: 26ch; }
+  .shot-frame .hint b { color: var(--ink-soft); }
+  .shot-meta { padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .shot-meta .name { font-weight: 700; }
+  .shot-meta .sub { font-size: 0.84rem; color: var(--muted); }
+
+  .vids { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .vid { margin: 0; }
+  .vid .vid-el {
+    width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block;
+    border-radius: var(--radius); background: #000; border: 1px solid var(--line); box-shadow: var(--shadow-soft);
+  }
+  .vid .v-cap { margin-top: 11px; font-size: 0.82rem; }
+  .vid .v-cap b { display: block; font-size: 0.95rem; color: var(--ink); }
+  .vid .v-cap span { color: var(--muted); }
+
+  /* Testimonial quote */
+  .quote-card { grid-column: 1 / -1; background: var(--clay); color: #fff; border-radius: var(--radius-lg); padding: clamp(28px, 4vw, 44px); margin-top: 24px; }
+  .quote-card p { color: #fff; font-size: clamp(1.2rem, 2.4vw, 1.6rem); font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
+  .quote-card .who { margin-top: 18px; font-weight: 700; }
+  .quote-card .who span { font-weight: 500; opacity: 0.85; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
+  @media (max-width: 920px) { .about-grid { grid-template-columns: 1fr; gap: 30px; } }
+  .about-photo {
+    aspect-ratio: 4 / 5; border-radius: var(--radius-lg); overflow: hidden;
+    background: linear-gradient(160deg, var(--clay-soft), var(--bg-alt));
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--muted); text-align: center;
+    border: 1px solid var(--line);
+  }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .about-photo .ico { width: 50px; height: 50px; border-radius: 14px; background: #fff; display: grid; place-items: center; color: var(--clay-deep); box-shadow: var(--shadow-soft); }
+  .about-body p { font-size: 1.08rem; margin-top: 16px; }
+  .about-body p:first-of-type { margin-top: 22px; }
+  .about-sign { margin-top: 26px; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; }
+  .about-sign span { display: block; font-weight: 500; font-size: 0.92rem; color: var(--muted); letter-spacing: 0; margin-top: 2px; }
+
+  /* Big CTA */
+  .cta { background: var(--dark); color: #fff; text-align: center; position: relative; overflow: hidden; }
+  .cta::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 70% at 50% 0%, rgba(217,119,87,0.28), transparent 60%); }
+  .cta .wrap { position: relative; padding: clamp(64px, 9vw, 110px) 24px; }
+  .cta h2 { color: #fff; max-width: 18ch; margin: 14px auto 0; }
+  .cta p { color: #CDC2B8; max-width: 48ch; margin: 18px auto 0; font-size: 1.08rem; }
+  .cta .btn { margin-top: 32px; }
+  .cta .micro { margin-top: 18px; font-size: 0.85rem; color: #98897C; }
+
+  /* Footer */
+  footer { background: var(--bg); border-top: 1px solid var(--line); padding: 48px 0 40px; }
+  .foot-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .foot-socials { display: flex; gap: 12px; flex-wrap: wrap; }
+  .foot-socials a {
+    display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.92rem; color: var(--ink-soft);
+    padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; transition: border-color .2s, transform .2s;
+  }
+  .foot-socials a:hover { border-color: var(--clay); transform: translateY(-2px); }
+  .foot-bottom { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.85rem; color: var(--muted); }
+
+  /* Fade-in animation (the one tasteful animated element) */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand"><span class="dot"></span> Benza Maman</a>
+    <nav class="nav-links">
+      <a class="lnk" href="#offer">What I build</a>
+      <a class="lnk" href="#proof">Proof</a>
+      <a class="lnk" href="#about">About</a>
+      <a class="btn btn-primary nav-cta" href="https://calendly.com/benzamaman/ai-integration-call" target="_blank" rel="noopener">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Agent OS &middot; Custom AI for business</span>
+        <h1>AI agents that run the busywork, <span class="hl">so you can run the business.</span></h1>
+        <p class="sub">I build custom AI systems for founders and teams. The same agentic workflows I've taught to 500,000+ learners, installed directly into the way you already work.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://calendly.com/benzamaman/ai-integration-call" target="_blank" rel="noopener">Book a free Agent OS call <span class="arrow">&rarr;</span></a>
+          <a class="btn btn-ghost" href="#offer">See what I build</a>
+        </div>
+        <div class="hero-trust">
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span>4.6 average across 45,000+ reviews &middot; learners in 130+ countries</span>
+        </div>
+      </div>
+
+      <aside class="hero-photo-card reveal">
+        <img src="assets/benza-hero.jpg" alt="Benza Maman, founder of Agent OS" />
+        <div class="hero-photo-badge">
+          <div class="n">500,000<small>+</small></div>
+          <div class="t">taught worldwide<br>4.6&#9733; rating &middot; 130+ countries</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Logo / credibility conveyor -->
+    <div class="logo-marquee reveal">
+      <div class="wrap"><div class="cap-tiny">Trusted by teams at the companies you know</div></div>
+      <div class="marquee" tabindex="0" aria-label="Companies and platforms associated with Benza Maman">
+        <div class="marquee-track">
+          <!-- Copy 1 -->
+          <span class="m-logo"><span class="mk"></span>Leap&nbsp;Year&nbsp;Learning</span>
+          <span class="m-logo is-img"><img src="assets/logos/udemy.svg" alt="Udemy" /></span>
+          <span class="m-logo">L3Harris</span>
+          <span class="m-logo is-img"><img src="assets/logos/samsung.svg" alt="Samsung" /></span>
+          <span class="m-logo is-img"><img src="assets/logos/apple.svg" alt="Apple" /></span>
+          <span class="m-logo">Pepsi</span>
+          <span class="m-logo is-img"><img src="assets/logos/nike.svg" alt="Nike" /></span>
+          <!-- Copy 2 (duplicate, hidden from screen readers, makes the loop seamless) -->
+          <span class="m-logo" aria-hidden="true"><span class="mk"></span>Leap&nbsp;Year&nbsp;Learning</span>
+          <span class="m-logo is-img" aria-hidden="true"><img src="assets/logos/udemy.svg" alt="" /></span>
+          <span class="m-logo" aria-hidden="true">L3Harris</span>
+          <span class="m-logo is-img" aria-hidden="true"><img src="assets/logos/samsung.svg" alt="" /></span>
+          <span class="m-logo is-img" aria-hidden="true"><img src="assets/logos/apple.svg" alt="" /></span>
+          <span class="m-logo" aria-hidden="true">Pepsi</span>
+          <span class="m-logo is-img" aria-hidden="true"><img src="assets/logos/nike.svg" alt="" /></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ POSITIONING STRIP ============ -->
+  <section class="position">
+    <div class="wrap reveal">
+      <span class="eyebrow light">Why this is different</span>
+      <p class="statement">I don't sell you software. I build you a <b>system</b>, wired into how you already work.</p>
+      <p class="sub">Most AI help stops at advice or a one-off prompt. I install custom agents that actually do the work, then hand them off with training so your team owns it.</p>
+    </div>
+  </section>
+
+  <!-- ============ OFFER ============ -->
+  <section class="block" id="offer">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The offer</span>
+        <h2>The Agent OS Install</h2>
+        <p>A done-with-you build that turns the repetitive parts of your business into AI agents that run on their own.</p>
+      </div>
+
+      <div class="offer-grid">
+        <div class="offer-main reveal">
+          <div>
+            <div class="tag">Flagship engagement</div>
+            <h3>Agent OS, built for your business</h3>
+            <p>We map your workflows, find the highest-leverage tasks, and build custom AI agents that handle them end to end. You walk away with a system your team can actually run.</p>
+            <ul class="offer-list">
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 7" stroke="#D97757" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Deep-dive audit of where your time actually goes
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 7" stroke="#D97757" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Custom agents + automations built around your tools
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 7" stroke="#D97757" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Hands-on handoff so the system outlives the project
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4 4L19 7" stroke="#D97757" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Team training from someone who's taught 500,000+ people
+              </li>
+            </ul>
+          </div>
+          <a class="btn btn-light" href="https://calendly.com/benzamaman/ai-integration-call" target="_blank" rel="noopener">Start with a call <span class="arrow">&rarr;</span></a>
+        </div>
+
+        <div class="offer-side reveal">
+          <div class="num">01</div>
+          <h3>For founders drowning in busywork</h3>
+          <p>Reclaim the hours lost to email, ops, content, and admin. Your agents handle the repeatable work so you stay on the parts only you can do.</p>
+        </div>
+
+        <div class="offer-side reveal">
+          <div class="num">02</div>
+          <h3>For teams that want to move faster</h3>
+          <p>Give your team leverage without adding headcount. We build the systems and teach your people to run and extend them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CAPABILITIES ============ -->
+  <section class="block caps" id="capabilities">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow light center">What you get</span>
+        <h2>Agents that do the actual work</h2>
+        <p>Each skill is a custom AI agent that owns a real job in your business. Here's a taste of what I've already built.</p>
+      </div>
+
+      <div class="caps-grid">
+        <div class="cap-card reveal">
+          <div class="cap-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></div>
+          <h3>Content Engine</h3>
+          <p>Writes your posts, scripts, and carousels in your voice.</p>
+        </div>
+        <div class="cap-card reveal">
+          <div class="cap-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></div>
+          <h3>Ad Manager</h3>
+          <p>Designs and launches your paid ad campaigns.</p>
+        </div>
+        <div class="cap-card reveal">
+          <div class="cap-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <h3>Email Machine</h3>
+          <p>Builds and sends your nurture and launch sequences.</p>
+        </div>
+        <div class="cap-card reveal">
+          <div class="cap-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+          <h3>Auto-Publisher</h3>
+          <p>Posts to your socials every day, completely hands-off.</p>
+        </div>
+        <div class="cap-card reveal">
+          <div class="cap-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11"/><path d="M12 20V4"/><path d="M19 20v-6"/></svg></div>
+          <h3>Analytics Brain</h3>
+          <p>Pulls your numbers and tells you what's actually working.</p>
+        </div>
+        <div class="cap-card reveal">
+          <div class="cap-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <h3>Finance Tracker</h3>
+          <p>Watches your revenue, expenses, and cash flow.</p>
+        </div>
+        <div class="cap-card reveal">
+          <div class="cap-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/></svg></div>
+          <h3>Lead Pipeline</h3>
+          <p>Tracks every prospect from first touch to closed deal.</p>
+        </div>
+        <div class="cap-card reveal">
+          <div class="cap-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.5 21a2 2 0 0 1-3 0"/></svg></div>
+          <h3>Inbox Triage</h3>
+          <p>Scans your email and Slack, flags only what's urgent.</p>
+        </div>
+      </div>
+
+      <div class="caps-more reveal">
+        <b>+ <span>50 more</span> skills and counting</b>
+        <p>Each one custom-built around how your business actually runs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS / SOCIAL PROOF ============ -->
+  <section class="block stats" id="proof">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow center">The receipts</span>
+        <h2>This isn't theory. It's a track record.</h2>
+        <p>The numbers behind the AI education that companies and creators already learn from.</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat reveal"><div class="n">500K<small>+</small></div><div class="t">Students taught</div></div>
+        <div class="stat reveal"><div class="n">45K<small>+</small></div><div class="t">Positive reviews</div></div>
+        <div class="stat reveal"><div class="n">4.6<small>&#9733;</small></div><div class="t">Average rating</div></div>
+        <div class="stat reveal"><div class="n">130<small>+</small></div><div class="t">Countries reached</div></div>
+      </div>
+
+      <!-- Proof assets: Udemy screenshot + workshop testimonial videos -->
+      <div class="proof-grid">
+
+        <div class="proof-col reveal">
+          <div class="shot-card">
+            <img class="shot-img" src="assets/udemy-proof.png" alt="Leap Year Learning on Udemy: 511,271 total learners and 68,387 reviews" />
+            <div class="shot-meta">
+              <div>
+                <div class="name">Leap Year Learning on Udemy</div>
+                <div class="sub">511,271 learners &middot; 68,387 reviews &middot; live on Udemy</div>
+              </div>
+              <a class="btn btn-ghost" style="padding:10px 16px;font-size:.85rem" href="https://www.udemy.com/user/leap-year-learning/" target="_blank" rel="noopener">View profile &rarr;</a>
+            </div>
+          </div>
+          <div class="press-card">
+            <span class="eyebrow">Featured in</span>
+            <div class="press-list">
+              <span>Miami Wire</span>
+              <span>LA Weekly</span>
+              <span>CEO Weekly</span>
+              <span>Economic Insider</span>
+              <span>US Reporter</span>
+              <span>New York Weekly</span>
+              <span>Market Daily</span>
+              <span>The Chicago Journal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="shot-card reveal" style="padding:22px">
+          <div style="font-weight:700;margin-bottom:6px">Voices from the latest Agent OS workshop</div>
+          <div class="sub" style="font-size:.85rem;color:var(--muted);margin-bottom:16px">Real attendees, in their own words. Tap to play.</div>
+          <div class="vids">
+            <figure class="vid">
+              <video class="vid-el" controls preload="none" playsinline poster="assets/testimonial-marco.jpg">
+                <source src="assets/testimonial-marco.mp4" type="video/mp4" />
+              </video>
+              <figcaption class="v-cap"><b>Marco Hansel</b><span>Built an agentic venture studio</span></figcaption>
+            </figure>
+            <figure class="vid">
+              <video class="vid-el" controls preload="none" playsinline poster="assets/testimonial-mike.jpg">
+                <source src="assets/testimonial-mike.mp4" type="video/mp4" />
+              </video>
+              <figcaption class="v-cap"><b>Mike</b><span>Real estate &middot; built his first agent</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Featured written testimonial -->
+        <blockquote class="quote-card reveal">
+          <p>&ldquo;Our agents are now working for us. I'd recommend this to any business owner, practitioner, creative, or entrepreneur who just wants to make their life easier.&rdquo;</p>
+          <div class="who">Alexis <span>&middot; Medical reflexologist &amp; holistic health practitioner</span></div>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="block" id="about">
+    <div class="wrap about-grid">
+      <div class="about-photo reveal">
+        <img src="assets/benza-headshot.png" alt="Benza Maman, founder of Agent OS" />
+      </div>
+      <div class="about-body reveal">
+        <span class="eyebrow">My story</span>
+        <h2>I started by teaching AI. Then companies asked me to build it.</h2>
+        <p>I co-founded Leap Year Learning to make AI actually usable for normal people. It worked better than I ever expected. Half a million students later, across 130+ countries, the courses became some of the most-watched AI training anywhere.</p>
+        <p>But the same question kept coming back from founders and teams: "This is great, but can you just build it for us?" So I did. Agent OS is where I stop teaching and start installing. The custom AI systems, the agents, the automations, wired into real businesses.</p>
+        <p>I've trained people whose teams sit inside companies like Apple, Pepsi, Nike, Samsung, and L3Harris. Now I bring that same hands-on, no-jargon approach to a small number of businesses at a time.</p>
+        <div class="about-sign">Benza Maman<span>Founder, Agent OS &middot; Co-founder, Leap Year Learning</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BIG CTA ============ -->
+  <section class="cta" id="book">
+    <div class="wrap reveal">
+      <span class="eyebrow light center">Let's build</span>
+      <h2>Want AI agents working inside your business?</h2>
+      <p>Book a free call. We'll map where AI can take the most off your plate, and I'll tell you straight if Agent OS is the right fit.</p>
+      <a class="btn btn-primary" href="https://calendly.com/benzamaman/ai-integration-call" target="_blank" rel="noopener">Book your free Agent OS call <span class="arrow">&rarr;</span></a>
+      <div class="micro">No pitch, no pressure. Just a real conversation about your business.</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a href="#top" class="brand"><span class="dot"></span> Benza Maman</a>
+      <div class="foot-socials">
+        <a href="https://instagram.com/benzamaman.ai" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/in/benza-maman" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.udemy.com/user/leap-year-learning/" target="_blank" rel="noopener">Udemy</a>
+        <a href="mailto:benza@benzamaman.com">Email</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span id="yr"></span> Benza Maman &middot; Agent OS</span>
+      <span>Custom AI systems, built and installed.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Nav shadow on scroll
+  var nav = document.getElementById('nav');
+  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Reveal-on-scroll (the one tasteful animated element)
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('in'); });
+  }
+</script>
+
+</body>
+</html>
